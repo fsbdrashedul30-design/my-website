@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Noyon Islam – Personal Site</title>
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a2e8b7cf2f.js" crossorigin="anonymous"></script>
+<!-- Swiper.js -->
+<link rel="stylesheet" href="https://unpkg.com/swiper@10/swiper-bundle.min.css" />
+<script defer src="https://unpkg.com/swiper@10/swiper-bundle.min.js"></script>
+<!-- Alpine.js -->
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<style>
+.gradient-text {
+  background: linear-gradient(90deg, #e64172 0%, #7d4cee 50%, #CD853F 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;   
+  color: transparent;
+}
+@keyframes gradientShift { 0% { background-position:0% 50%; } 100% { background-position:100% 50%; } }
+.animate-gradient { animation: gradientShift 5s ease-in-out infinite alternate; }
+</style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+
+
+<!-- ===== Topbar ===== -->
+<div class="bg-green-900 text-gray-100 text-sm">
+  <div class="container mx-auto flex justify-between items-center py-1 px-4">
+    <div>
+      <i class="fa-solid fa-phone mr-1"></i> +880‑17‑12345678
+      <span class="mx-2">|</span>
+      <i class="fa-solid fa-envelope mr-1"></i> contact@noyonislam.com
+    </div>
+    <div class="space-x-3">
+      <a href="#" class="hover:text-yellow-400"><i class="fa-brands fa-facebook-square"></i></a>
+      <a href="#" class="hover:text-yellow-400"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Navbar ===== -->
+<header class="bg-white shadow sticky top-0 z-40" x-data="{ open:false }">
+  <div class="container mx-auto flex items-center justify-between p-4">
+    <a href="#home" class="flex items-center space-x-2">
+
+   <img src="image/website-logo-design.png" class="rounded" style="height:80px; width:auto;">
+
+
+      
+      <span class="font-bold text-lg md:text-xl gradient-text animate-gradient"></span>
+    </a>
+    <nav class="hidden md:flex space-x-6 font-medium">
+      <a href="#home" class="hover:text-green-700">Home</a>
+      <a href="#about" class="hover:text-green-700">About</a>
+      <a href="#projects" class="hover:text-green-700">Projects</a>
+      <a href="#gallery" class="hover:text-green-700">Gallery</a>
+      <a href="#skills" class="hover:text-green-700">Skills</a>
+      <a href="#achievements" class="hover:text-green-700">Achievements</a>
+      <a href="#hobbies" class="hover:text-green-700">Hobbies</a>
+      <a href="#contact" class="hover:text-green-700">Contact</a>
+    </nav>
+    <button class="md:hidden" @click="open=!open"><i class="fa-solid fa-bars text-xl"></i></button>
+  </div>
+  <nav class="md:hidden bg-white border-t" x-show="open" x-transition>
+    <a href="#home" class="block px-4 py-2 hover:bg-gray-100">Home</a>
+    <a href="#about" class="block px-4 py-2 hover:bg-gray-100">About</a>
+    <a href="#projects" class="block px-4 py-2 hover:bg-gray-100">Projects</a>
+    <a href="#gallery" class="block px-4 py-2 hover:bg-gray-100">Gallery</a>
+    <a href="#skills" class="block px-4 py-2 hover:bg-gray-100">Skills</a>
+    <a href="#achievements" class="block px-4 py-2 hover:bg-gray-100">Achievements</a>
+    <a href="#hobbies" class="block px-4 py-2 hover:bg-gray-100">Hobbies</a>
+    <a href="#contact" class="block px-4 py-2 hover:bg-gray-100">Contact</a>
+  </nav>
+</header>
+
+<!-- ===== Hero Section with Mountain Background & Slide Down Text ===== -->
+<section id="hero" class="relative h-screen flex items-center justify-center bg-black bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1470&q=80');">
+  
+  <!-- Overlay Dark Layer -->
+  <div class="absolute inset-0 bg-black opacity-50"></div>
+
+  <!-- Text Content -->
+  <div class="relative z-10 text-center text-white px-4">
+    <h1 class="text-5xl md:text-6xl mb-4 font-normal animate-slideDown">
+      Welcome to My Website
+    </h1>
+    <p class="text-xl md:text-2xl text-gray-300 mt-2 animate-slideDown delay-500">
+      Explore my projects, skills, and more!
+    </p>
+  </div>
+</section>
+
+<style>
+/* Slide Down Animation for Text */
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slideDown {
+  animation: slideDown 1.5s ease forwards;
+}
+
+.animate-slideDown.delay-500 {
+  animation-delay: 0.5s;
+}
+</style>
+
+
+<style>
+/* Fade In Up Animation */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.animate-fadeInUp.delay-500 {
+  animation-delay: 0.5s;
+}
+</style>
+
+<!-- ===== About Section with Clickable Image ===== -->
+<section id="about" class="bg-gray-100 py-24">
+  <div class="container mx-auto flex flex-col md:flex-row items-center justify-center gap-16">
+
+    <!-- Clickable About Image -->
+    <div class="cursor-pointer rounded-3xl overflow-hidden shadow-2xl" onclick="openAboutModal()">
+      <img src="image/1935a865110c59364f35f51446cbfa1a.jpg" 
+           alt="Noyon Islam" 
+           class="w-[500px] h-[400px] object-cover hover:scale-105 transform transition duration-500">
+    </div>
+
+    <!-- Optional small teaser text -->
+    <div class="hidden md:block max-w-lg">
+      <p class="text-gray-700 text-lg leading-relaxed">
+        Click on the image to know more about admin inform.
+      </p>
+    </div>
+
+  </div>x
+</section>
+
+<!-- ===== About Modal ===== -->
+<div id="aboutModal" class="fixed inset-0 bg-black bg-opacity-90 hidden flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-3xl max-w-3xl w-full p-8 relative shadow-2xl">
+    <span class="absolute top-4 right-6 text-3xl cursor-pointer text-gray-800 font-bold" onclick="closeAboutModal()">&times;</span>
+    <h2 class="text-4xl font-extrabold mb-4 text-gray-900">About Admin</h2>
+    <p class="text-gray-700 text-lg leading-relaxed">
+      Hi! I’m Noyon Islam. I create websites with magic — smooth, flowing, cinematic animations where every element glides, fades, and scales like a video transition. I love combining creativity with clean code to make websites that are visually stunning and user-friendly. My journey in tech started with curiosity and passion, and today I continue to explore, build, and share.
+    </p>
+  </div>
+</div>
+
+<script>
+function openAboutModal() {
+  document.getElementById('aboutModal').classList.remove('hidden');
+}
+
+function closeAboutModal() {
+  document.getElementById('aboutModal').classList.add('hidden');
+}
+
+// Close modal when clicking outside
+document.getElementById('aboutModal').addEventListener('click', function(e) {
+  if(e.target.id === 'aboutModal'){
+    closeAboutModal();
+  }
+});
+</script>
+
+
+<!-- ===== About Modal ===== -->
+<div id="aboutModal" class="fixed inset-0 bg-black bg-opacity-90 hidden flex items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-3xl max-w-3xl w-full p-8 relative shadow-2xl">
+    <span class="absolute top-4 right-6 text-3xl cursor-pointer text-gray-800 font-bold" onclick="closeAboutModal()">&times;</span>
+    <h2 class="text-4xl font-extrabold mb-4 text-gray-900">About Me</h2>
+    <p class="text-gray-700 text-lg leading-relaxed">
+      Hi! I’m Noyon Islam. I create websites with magic — smooth, flowing, cinematic animations where every element glides, fades, and scales like a video transition. I love combining creativity with clean code to make websites that are visually stunning and user-friendly. My journey in tech started with curiosity and passion, and today I continue to explore, build, and share.
+    </p>
+  </div>
+</div>
+
+<script>
+function openAboutModal() {
+  document.getElementById('aboutModal').classList.remove('hidden');
+}
+
+function closeAboutModal() {
+  document.getElementById('aboutModal').classList.add('hidden');
+}
+
+// Optional: Close modal when clicking outside
+document.getElementById('aboutModal').addEventListener('click', function(e) {
+  if(e.target.id === 'aboutModal'){
+    closeAboutModal();
+  }
+});
+</script>
+
+
+<!-- ===== Magic Animations ===== -->
+<style>
+@keyframes magicImage {
+  0% { opacity: 0; transform: scale(0.9) translateY(40px) rotate(-2deg); }
+  50% { opacity: 0.7; transform: scale(1.05) translateY(-10px) rotate(1deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+@keyframes magicText {
+  0% { opacity: 0; transform: translateX(-60px) skewX(-5deg); }
+  100% { opacity: 1; transform: translateX(0) skewX(0deg); }
+}
+
+.animate-magic-image {
+  animation: magicImage 1.6s ease-out forwards;
+}
+
+.animate-magic-text {
+  animation: magicText 1.3s ease-out forwards;
+  animation-delay: 0.5s;
+}
+</style>
+
+<!-- ===== My Own Life Section - Gentle Fire Animation ===== -->
+<section id="life" class="bg-white-900 py-24">
+  <div class="container mx-auto">
+    <h2 class="text-4xl font-extrabold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-orange-400 to-pink-500">
+      My Life Journey
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-12">
+
+      <!-- Life Event 1 -->
+      <div class="life-card relative bg-gray-800 rounded-3xl shadow-2xl p-6 overflow-hidden">
+        <div class="gentle-fire absolute inset-0"></div>
+        <h3 class="text-xl font-bold mb-2 text-orange-400">Childhood</h3>
+        <p class="text-gray-300">Growing up, learning values, and discovering curiosity in everything around me.</p>
+      </div>
+
+      <!-- Life Event 2 -->
+      <div class="life-card relative bg-gray-800 rounded-3xl shadow-2xl p-6 overflow-hidden">
+        <div class="gentle-fire absolute inset-0"></div>
+        <h3 class="text-xl font-bold mb-2 text-green-400">Education</h3>
+        <p class="text-gray-300">Exploring knowledge, gaining skills, and setting the foundation for my dreams.</p>
+      </div>
+
+      <!-- Life Event 3 -->
+      <div class="life-card relative bg-gray-800 rounded-3xl shadow-2xl p-6 overflow-hidden">
+        <div class="gentle-fire absolute inset-0"></div>
+        <h3 class="text-xl font-bold mb-2 text-pink-400">Today</h3>
+        <p class="text-gray-300">Building my career, pursuing passions, and creating a life I truly love.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* Gentle Fire Animation */
+.gentle-fire {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 165, 0, 0.2), transparent 70%);
+  opacity: 0.7;
+  pointer-events: none;
+  transform: translateX(-100%);
+  animation: gentleFireMove 3s infinite alternate ease-in-out;
+}
+
+@keyframes gentleFireMove {
+  0% { transform: translateX(-20%) scale(1); opacity: 0.6; }
+  50% { transform: translateX(20%) scale(1.05); opacity: 0.8; }
+  100% { transform: translateX(-20%) scale(1); opacity: 0.6; }
+}
+
+/* Optional Hover Glow */
+.life-card:hover .gentle-fire {
+  animation-duration: 1.5s;
+  opacity: 1;
+}
+
+.life-card:hover {
+  transform: scale(1.05);
+  transition: transform 0.5s;
+}
+</style>
+
+
+
+
+
+<script>
+function shatterGallery() {
+  const items = document.querySelectorAll('.gallery-item');
+  items.forEach((item, index) => {
+    const x = (Math.random() - 0.5) * 200; // random horizontal scatter
+    const y = (Math.random() - 0.5) * 200; // random vertical scatter
+    const rot = (Math.random() - 0.5) * 60; // random rotation
+    const delay = index * 0.2; // stagger effect
+
+    item.style.transition = `transform 1s ease-out ${delay}s, opacity 1s ease-out ${delay}s`;
+    item.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(0.8)`;
+    item.style.opacity = 0;
+  });
+}
+</script>
+
+
+<script>
+function powerOffGallery() {
+  const items = document.querySelectorAll('.gallery-item');
+  items.forEach((item, index) => {
+    setTimeout(() => {
+      item.classList.add('animate-power-off');
+    }, index * 200); // stagger effect
+  });
+}
+</script>
+
+<style>
+@keyframes powerOff {
+  0% { opacity: 1; transform: scale(1) rotate(0deg); filter: brightness(100%); }
+  50% { opacity: 0.7; transform: scale(0.95) rotate(-3deg); filter: brightness(50%); }
+  100% { opacity: 0; transform: scale(0) rotate(-10deg); filter: brightness(0%); }
+}
+
+.animate-power-off {
+  animation: powerOff 1s ease-in forwards;
+}
+</style>
+
+
+<!-- ===== Hobbies Section with Passing Light Animation ===== -->
+<section id="hobbies" class="bg-white-900 py-24">
+  <div class="container mx-auto">
+    <h2 class="text-4xl font-extrabold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 to-pink-500">
+      My Hobbies
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Hobby Card 1 -->
+      <div class="hobby-card relative bg-gray-800 rounded-2xl p-8 shadow-lg overflow-hidden">
+        <h3 class="text-xl font-bold text-white mb-2">Photography</h3>
+        <p class="text-gray-300">Capturing moments and creating memories.</p>
+        <div class="passing-light absolute top-0 left-0 w-full h-full"></div>
+      </div>
+
+      <!-- Hobby Card 2 -->
+      <div class="hobby-card relative bg-gray-800 rounded-2xl p-8 shadow-lg overflow-hidden">
+        <h3 class="text-xl font-bold text-white mb-2">Gaming</h3>
+        <p class="text-gray-300">Playing immersive and challenging games.</p>
+        <div class="passing-light absolute top-0 left-0 w-full h-full"></div>
+      </div>
+
+      <!-- Hobby Card 3 -->
+      <div class="hobby-card relative bg-gray-800 rounded-2xl p-8 shadow-lg overflow-hidden">
+        <h3 class="text-xl font-bold text-white mb-2">Music</h3>
+        <p class="text-gray-300">Listening and composing melodies.</p>
+        <div class="passing-light absolute top-0 left-0 w-full h-full"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* Passing Light Animation */
+.passing-light {
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  animation: passLight 2s infinite;
+}
+
+@keyframes passLight {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Optional: Slight hover glow */
+.hobby-card:hover {
+  transform: scale(1.05);
+  transition: transform 0.5s;
+}
+</style>
+<!-- ===== Future Projects Section - Cinematic Version ===== -->
+<section id="projects" class="bg-white-900 py-24">
+  <div class="container mx-auto text-center">
+    <h2 class="text-4xl font-extrabold mb-12 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500">
+      Future Projects
+    </h2>
+
+    <!-- Project Deck -->
+    <div class="relative h-96 flex justify-center items-center project-deck">
+      <!-- Project Cards -->
+      <div class="project-card relative bg-gray-800 rounded-3xl shadow-2xl w-56 h-64 p-4 text-white overflow-hidden">
+        <div class="kira-magic absolute inset-0 pointer-events-none"></div>
+        <div class="light-pass absolute inset-0 pointer-events-none"></div>
+        <h3 class="text-xl font-bold mb-2">Project 1</h3>
+        <p class="text-gray-300 text-sm">Amazing description goes here.</p>
+      </div>
+
+      <div class="project-card relative bg-gray-800 rounded-3xl shadow-2xl w-56 h-64 p-4 text-white overflow-hidden">
+        <div class="kira-magic absolute inset-0 pointer-events-none"></div>
+        <div class="light-pass absolute inset-0 pointer-events-none"></div>
+        <h3 class="text-xl font-bold mb-2">Project 2</h3>
+        <p class="text-gray-300 text-sm">Amazing description goes here.</p>
+      </div>
+
+      <div class="project-card relative bg-gray-800 rounded-3xl shadow-2xl w-56 h-64 p-4 text-white overflow-hidden">
+        <div class="kira-magic absolute inset-0 pointer-events-none"></div>
+        <div class="light-pass absolute inset-0 pointer-events-none"></div>
+        <h3 class="text-xl font-bold mb-2">Project 3</h3>
+        <p class="text-gray-300 text-sm">Amazing description goes here.</p>
+      </div>
+    </div>
+
+    <button onclick="strandOutDeck()" class="mt-12 bg-red-500 px-8 py-3 rounded-full text-white font-bold hover:bg-red-600 transition">
+      Strand Out Projects
+    </button>
+  </div>
+</section>
+
+<style>
+/* Entrance Animation */
+.project-card {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: fadeIn 1s forwards;
+  animation-delay: 0.2s;
+}
+
+.project-card:nth-child(2) { animation-delay: 0.4s; }
+.project-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Hover Glow + Scale */
+.project-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+/* Kira Magic Sparkle */
+.kira-magic {
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+  opacity: 0.5;
+  transform: translateX(-100%) rotate(0deg);
+  animation: kiraMove 2s infinite linear;
+}
+
+@keyframes kiraMove {
+  0% { transform: translateX(-100%) rotate(0deg); opacity: 0.4; }
+  50% { transform: translateX(50%) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateX(100%) rotate(360deg); opacity: 0.4; }
+}
+
+/* Gentle Fire / Light Pass */
+.light-pass {
+  background: linear-gradient(120deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  transform: translateX(-100%);
+  opacity: 0.5;
+  animation: passLight 3s infinite alternate ease-in-out;
+}
+
+@keyframes passLight {
+  0% { transform: translateX(-100%); opacity: 0.4; }
+  50% { transform: translateX(50%); opacity: 0.7; }
+  100% { transform: translateX(100%); opacity: 0.4; }
+}
+
+/* Paper Strand Out */
+.project-card {
+  transition: transform 1s ease-out, opacity 1s ease-out;
+}
+</style>
+
+<script>
+function strandOutDeck() {
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach((card,index)=>{
+    const x=(Math.random()-0.5)*600;
+    const y=(Math.random()-0.5)*400;
+    const rot=(Math.random()-0.5)*60;
+    const delay=index*0.2;
+    card.style.transition=`transform 1s ease-out ${delay}s, opacity 1s ease-out ${delay}s`;
+    card.style.transform=`translate(${x}px, ${y}px) rotate(${rot}deg) scale(0.9)`;
+    card.style.opacity=0;
+  })
+}
+</script>
+
+
+<!-- ===== Skill Section with Black Background, Power Off + Scorched Reel ===== -->
+<section id="skills" class="bg-white py-24">
+  <div class="container mx-auto">
+    <h2 class="text-4xl font-extrabold mb-12 text-center bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-pink-500">
+      My Skills
+    </h2>
+
+    <div class="space-y-8 max-w-3xl mx-auto skill-section">
+      <!-- Skill 1 -->
+      <div class="skill-bar relative bg-gray-800 rounded-full overflow-hidden">
+        <div class="h-4 bg-purple-500 rounded-full w-3/4 transform scale-x-100 origin-left scorched-reel"></div>
+      </div>
+
+      <!-- Skill 2 -->
+      <div class="skill-bar relative bg-gray-800 rounded-full overflow-hidden">
+        <div class="h-4 bg-green-500 rounded-full w-4/5 transform scale-x-100 origin-left scorched-reel"></div>
+      </div>
+
+      <!-- Skill 3 -->
+      <div class="skill-bar relative bg-gray-800 rounded-full overflow-hidden">
+        <div class="h-4 bg-yellow-500 rounded-full w-11/12 transform scale-x-100 origin-left scorched-reel"></div>
+      </div>
+    </div>
+
+    <!-- Power Off Button -->
+    <div class="text-center mt-12">
+      <button onclick="powerOffSkills()" class="bg-red-500 px-8 py-3 rounded-full text-white font-bold hover:bg-red-600 transition">
+        Power Off Skills
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+function powerOffSkills() {
+  const bars = document.querySelectorAll('.skill-bar div');
+  bars.forEach((bar, index) => {
+    setTimeout(() => {
+      bar.classList.add('animate-power-off-skill');
+    }, index * 200);
+  });
+}
+</script>
+
+<style>
+/* Power Off Animation */
+@keyframes powerOffSkill {
+  0% { transform: scaleX(1); opacity: 1; filter: brightness(100%); }
+  50% { transform: scaleX(0.5); opacity: 0.7; filter: brightness(50%); }
+  100% { transform: scaleX(0); opacity: 0; filter: brightness(0%); }
+}
+
+.animate-power-off-skill {
+  animation: powerOffSkill 1s ease-in forwards;
+}
+
+/* Scorched Reel Effect */
+.scorched-reel {
+  position: relative;
+  overflow: hidden;
+}
+
+.scorched-reel::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.1), rgba(255,140,0,0.3), rgba(255,255,255,0.1));
+  animation: scorchedReel 3s linear infinite;
+}
+
+@keyframes scorchedReel {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Optional: Hover Glow */
+.skill-bar div:hover {
+  filter: brightness(120%);
+  transition: filter 0.5s;
+}
+</style>
+
+<script>
+function powerOffSkills() {
+  const section = document.querySelector('.skill-section');
+  section.querySelectorAll('.skill-bar div').forEach((bar, index) => {
+    setTimeout(() => {
+      bar.classList.add('animate-power-off-skill');
+    }, index * 200);
+  });
+}
+</script>
+
+<style>
+@keyframes powerOffSkill {
+  0% { transform: scaleX(1); opacity: 1; filter: brightness(100%); }
+  50% { transform: scaleX(0.5); opacity: 0.7; filter: brightness(50%); }
+  100% { transform: scaleX(0); opacity: 0; filter: brightness(0%); }
+}
+
+.animate-power-off-skill {
+  animation: powerOffSkill 1s ease-in forwards;
+}
+</style> 
+
+<!-- ===== Assignment Section - Black Background + Stylish Main Text + Unfold Animation ===== -->
+<section id="assignments" class="bg-white py-24">
+  <div class="container mx-auto text-center">
+    
+    <!-- Main Section Title -->
+    <h2 class="text-6xl font-extrabold mb-16 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-500 tracking-wide animate-text-shimmer">
+      My Assignments
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-8 assignment-section">
+      <!-- Assignment Card 1 -->
+      <div class="assignment-card bg-gray-900 text-white rounded-3xl p-6 unfold hover:scale-105 hover:shadow-2xl transition-transform duration-500">
+        <h3 class="text-3xl font-bold mb-3 text-yellow-400 tracking-wide animate-title-glow">
+          Assignment 1
+        </h3>
+        <p class="text-gray-300 text-base leading-relaxed">
+          Detailed description of assignment one goes here.
+        </p>
+      </div>
+
+      <!-- Assignment Card 2 -->
+      <div class="assignment-card bg-gray-900 text-white rounded-3xl p-6 unfold hover:scale-105 hover:shadow-2xl transition-transform duration-500">
+        <h3 class="text-3xl font-bold mb-3 text-yellow-400 tracking-wide animate-title-glow">
+          Assignment 2
+        </h3>
+        <p class="text-gray-300 text-base leading-relaxed">
+          Detailed description of assignment two goes here.
+        </p>
+      </div>
+
+      <!-- Assignment Card 3 -->
+      <div class="assignment-card bg-gray-900 text-white rounded-3xl p-6 unfold hover:scale-105 hover:shadow-2xl transition-transform duration-500">
+        <h3 class="text-3xl font-bold mb-3 text-yellow-400 tracking-wide animate-title-glow">
+          Assignment 3
+        </h3>
+        <p class="text-gray-300 text-base leading-relaxed">
+          Detailed description of assignment three goes here.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* Unfold Animation */
+.unfold {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: unfoldAnim 0.8s forwards;
+}
+
+.assignment-card:nth-child(1) { animation-delay: 0.2s; }
+.assignment-card:nth-child(2) { animation-delay: 0.4s; }
+.assignment-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes unfoldAnim {
+  0% { opacity: 0; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Main Title Shimmer */
+@keyframes textShimmer {
+  0% { background-position: -500px 0; }
+  100% { background-position: 500px 0; }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #8b5cf6);
+  background-size: 1000px 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShimmer 3s linear infinite;
+}
+
+/* Assignment Title Glow */
+@keyframes titleGlow {
+  0%, 100% { text-shadow: 0 0 8px #facc15, 0 0 16px #fbbf24; }
+  50% { text-shadow: 0 0 16px #fbbf24, 0 0 24px #fcd34d; }
+}
+
+.animate-title-glow {
+  animation: titleGlow 2s infinite;
+  font-family: 'Poppins', sans-serif;
+}
+</style>
+
+
+<style>
+/* Unfold Animation */
+.unfold {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: unfoldAnim 0.8s forwards;
+}
+
+.assignment-card:nth-child(1) { animation-delay: 0.2s; }
+.assignment-card:nth-child(2) { animation-delay: 0.4s; }
+.assignment-card:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes unfoldAnim {
+  0% { opacity: 0; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Hover Effect */
+.assignment-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 40px rgba(255,255,255,0.2);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+</style>
+
+
+<!-- ===== Polaroid Shatter Gallery ===== -->
+<section id="gallery" class="bg-white-900 py-24">
+  <div class="container mx-auto grid md:grid-cols-3 gap-8">
+
+    <!-- Gallery Item 1 -->
+    <div class="gallery-item bg-white rounded-2xl shadow-xl overflow-hidden transform scale-100 opacity-100 transition-all duration-500">
+      <img src="image/3ee25baa9320e0ac4c601c18825e470e.jpg" alt="Image 1" class="w-full h-auto">
+      <div class="p-4 text-center font-bold text-gray-800"></div>
+    </div>
+
+    <!-- Gallery Item 2 -->
+    <div class="gallery-item bg-white rounded-2xl shadow-xl overflow-hidden transform scale-100 opacity-100 transition-all duration-500">
+      <img src="image/6a5247dbded5ca2600a70a8d8b2ea830.jpg" alt="Image 2" class="w-full h-auto">
+      <div class="p-4 text-center font-bold text-gray-800">noyon islam</div>
+    </div>
+
+    <!-- Gallery Item 3 -->
+    <div class="gallery-item bg-white rounded-2xl shadow-xl overflow-hidden transform scale-100 opacity-100 transition-all duration-500">
+      <img src="image/10dfbdea2e12d29f9939fb6021c5a065.jpg" alt="Image 3" class="w-full h-auto">
+      <div class="p-4 text-center font-bold text-gray-800">noyon islam </div>
+    </div>
+
+  </div>
+
+  <!-- Shatter Button -->
+  <div class="text-center mt-12">
+    <button onclick="shatterGallery()" class="bg-purple-600 px-8 py-3 rounded-full text-white font-bold hover:bg-purple-700 transition">
+      Shatter Polaroids
+    </button>
+  </div>
+</section>
+
+<!-- ===== My Personal Gallery Section (Final) ===== -->
+<section id="personal-gallery" style="background: rgb(255, 255, 255); padding: 6rem 0;">
+  <div class="container mx-auto text-center px-4">
+    <h2 style="color: rgb(29, 146, 214); font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">
+      My Personal Gallery
+    </h2>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      
+      <!-- Gallery Images -->
+      <div class="overflow-hidden rounded-xl shadow-lg cursor-pointer">
+        <a href="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" target="_blank">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" alt="Gallery 1" class="w-full h-64 object-cover hover:scale-105 transform transition duration-500">
+        </a>
+      </div>
+
+      <div class="overflow-hidden rounded-xl shadow-lg cursor-pointer">
+        <a href="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=500&q=80" target="_blank">
+          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=500&q=80" alt="Gallery 2" class="w-full h-64 object-cover hover:scale-105 transform transition duration-500">
+        </a>
+      </div>
+
+      <div class="overflow-hidden rounded-xl shadow-lg cursor-pointer">
+        <a href="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" target="_blank">
+          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80" alt="Gallery 3" class="w-full h-64 object-cover hover:scale-105 transform transition duration-500">
+        </a>
+      </div>
+
+      <div class="overflow-hidden rounded-xl shadow-lg cursor-pointer">
+        <a href="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" target="_blank">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" alt="Gallery 4" class="w-full h-64 object-cover hover:scale-105 transform transition duration-500">
+        </a>
+      </div>
+
+      
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Lightbox ===== -->
+<div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 hidden flex items-center justify-center z-50">
+  <span class="absolute top-5 right-5 text-white text-3xl cursor-pointer" onclick="closeLightbox()">&times;</span>
+  <span class="absolute left-5 text-white text-3xl cursor-pointer select-none" onclick="prevImage()">&#10094;</span>
+  <span class="absolute right-5 text-white text-3xl cursor-pointer select-none" onclick="nextImage()">&#10095;</span>
+  <img id="lightbox-img" src="" class="max-h-[80vh] max-w-[90vw] rounded-lg shadow-lg" />
+</div>
+
+<script>
+// Images Array
+const galleryImages = [
+  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1507120410856-1f35574c3b45?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1507120410856-1f35574c3b45?auto=format&fit=crop&w=1000&q=80',
+  'https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?auto=format&fit=crop&w=1000&q=80'
+];
+
+let currentIndex = 0;
+function openLightbox(index){
+  currentIndex = index;
+  document.getElementById('lightbox-img').src = galleryImages[currentIndex];
+  document.getElementById('lightbox').classList.remove('hidden');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.add('hidden');
+}
+function nextImage(){
+  currentIndex = (currentIndex + 1) % galleryImages.length;
+  document.getElementById('lightbox-img').src = galleryImages[currentIndex];
+}
+function prevImage(){
+  currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+  document.getElementById('lightbox-img').src = galleryImages[currentIndex];
+}
+</script>
+
+
+<!-- ===== Trisect Animations ===== -->
+<style>
+@keyframes trisect {
+  0% { opacity: 0; transform: scale(0.9) translateY(30px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-trisect-1 { animation: trisect 1s ease-out forwards; }
+.animate-trisect-2 { animation: trisect 1s ease-out forwards; animation-delay: 0.3s; }
+.animate-trisect-3 { animation: trisect 1s ease-out forwards; animation-delay: 0.6s; }
+</style>
+
+
+
+<!-- ===== Contact / Footer ===== -->
+<footer id="contact" class="bg-green-900 text-gray-100 pt-12 pb-6">
+  <div class="container mx-auto grid md:grid-cols-3 gap-8 px-4">
+    <div>
+      <h3 class="font-bold mb-4 text-lg">Get in Touch</h3>
+      <p><i class="fa-solid fa-location-dot mr-2"></i>Dhaka, Bangladesh</p>
+      <p><i class="fa-solid fa-phone mr-2"></i>+880‑17‑12345678</p>
+      <p><i class="fa-solid fa-envelope mr-2"></i>contact@noyonislam.com</p>
+    </div>
+    <div>
+      <h3 class="font-bold mb-4 text-lg">Quick Links</h3>
+      <ul class="space-y-2">
+        <li><a href="#projects" class="hover:underline">Projects</a></li>
+        <li><a href="#gallery" class="hover:underline">Gallery</a></li>
+        <li><a href="#about" class="hover:underline">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-bold mb-4 text-lg">Newsletter</h3>
+      <p class="mb-4">Stay updated with my latest articles and snapshots.</p>
+      <form class="flex">
+        <input type="email" placeholder="Your Email" class="w-full p-2 rounded-l-md focus:outline-none text-gray-900" />
+        <button type="submit" class="bg-yellow-400 px-4 rounded-r-md font-semibold hover:bg-yellow-500">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-green-700 mt-8 pt-4 text-center text-sm">
+    © 2025 Noyon Islam. All rights reserved.
+  </div>
+</footer>
+
+<!-- ===== Lightbox ===== -->
+<div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 hidden flex items-center justify-center z-50">
+  <span class="absolute top-5 right-5 text-white text-3xl cursor-pointer" onclick="closeLightbox()">&times;</span>
+  <span class="absolute left-5 text-white text-3xl cursor-pointer select-none" onclick="prevImage()">&#10094;</span>
+  <span class="absolute right-5 text-white text-3xl cursor-pointer select-none" onclick="nextImage()">&#10095;</span>
+  <div class="text-center text-white mb-4 absolute bottom-5 w-full" id="lightbox-caption"></div>
+  <img id="lightbox-img" src="" class="max-h-[80vh] max-w-[90vw] rounded-lg shadow-lg" />
+</div>
+
+<script>
+const images = [
+  {src: 'image/05ea65729583586b07fdd239749b151a.jpg', caption: 'Landscape'},
+  {src: 'image/ff418251fbb39d7b735d287b6ecddaf9.jpg', caption: 'Cityscape'},
+  {src: 'image/10dfbdea2e12d29f9939fb6021c5a065.jpg', caption: 'Portrait'},
+  {src: 'image/6a5247dbded5ca2600a70a8d8b2ea830.jpg', caption: 'Art'},
+  {src: 'image/20dbafd4e17db630d8346ac221a1cd82.jpg', caption: 'Travel'},
+  {src: 'image/c20b3725300facbf7efb99a9b3570fad.jpg', caption: 'Nature'}
+];
+let currentIndex = 0;
+function openLightbox(e,index){ e.preventDefault(); currentIndex=index; updateLightbox(); document.getElementById('lightbox').classList.remove('hidden'); }
+function closeLightbox(){ document.getElementById('lightbox').classList.add('hidden'); }
+function nextImage(){ currentIndex=(currentIndex+1)%images.length; updateLightbox(); }
+function prevImage(){ currentIndex=(currentIndex-1+images.length)%images.length; updateLightbox(); }
+function updateLightbox(){ document.getElementById('lightbox-img').src=images[currentIndex].src; document.getElementById('lightbox-caption').textContent=images[currentIndex].caption; }
+let startX=0; document.getElementById('lightbox').addEventListener('touchstart',e=>startX=e.touches[0].clientX); document.getElementById('lightbox').addEventListener('touchend',e=>{ const endX=e.changedTouches[0].clientX; if(startX-endX>50) nextImage(); if(endX-startX>50) prevImage(); });
+</script>
+
+<script>
+const swiper = new Swiper('.heroSwiper',{
+  loop:true,
+  autoplay:{delay:5000,disableOnInteraction:false},
+  pagination:{el:'.swiper-pagination',clickable:true},
+  navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},
+});
+</script>
+</body>
+</html>
